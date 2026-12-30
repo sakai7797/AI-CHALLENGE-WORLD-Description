@@ -1,1 +1,126 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI CHALLENGE WORLD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d1c;color:white;font-family:Arial,sans-serif;text-align:center}
+header{padding:24px 12px;background:#111c35}
+h1{color:#54d9ff;font-size:25px}
+main{max-width:650px;margin:auto;padding:18px}
+.panel{background:#14213d;border:1px solid #29456d;border-radius:16px;padding:20px;margin:16px 0}
+button{background:#087eae;color:white;border:0;padding:13px 19px;border-radius:10px;font-size:16px;margin:6px;cursor:pointer}
+input{width:90%;padding:14px;border-radius:9px;border:1px solid #53769d;font-size:17px;margin:12px 0}
+.avatar{width:100px;height:100px;border-radius:50%;margin:10px auto;background:#1e4670;display:flex;align-items:center;justify-content:center;font-size:48px;border:3px solid #54d9ff}
+.hidden{display:none}
+#feedback{font-size:18px;min-height:30px}
+.small{color:#9fb4d5;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌍 AI CHALLENGE WORLD</h1>
+<p>عالم المنافسة بين الإنسان والذكاء الاصطناعي</p>
+<button onclick="toggleLanguage()">English / العربية</button>
+</header>
+<main>
+<section id="home" class="panel">
+<h2>مرحباً بك في عالم التحدي</h2>
+<div class="avatar">🤖</div>
+<h3>اختر منافسك الذكي</h3>
+<p>اختبر قدراتك وتحدى الذكاء الاصطناعي!</p>
+<button onclick="showChallenges()">ابدأ المنافسة</button>
+</section>
+
+<section id="challenges" class="panel hidden">
+<h2>🧠 عالم العقل</h2>
+<p>اختر نوع التحدي</p>
+<button onclick="startGame('logic')">الألغاز والمنطق</button>
+<button onclick="startGame('math')">الرياضيات</button>
+<button onclick="startGame('pattern')">اكتشاف الأنماط</button>
+<button onclick="startGame('strategy')">الاستراتيجية</button>
+</section>
+
+<section id="game" class="panel hidden">
+<div class="avatar">🤖</div>
+<h2>AI RIVAL</h2>
+<p>أنا منافسك الذكي. هل تستطيع التغلب علي؟</p>
+<p id="category"></p>
+<h3 id="question"></h3>
+<input id="answer" placeholder="اكتب إجابتك هنا">
+<br>
+<button onclick="checkAnswer()">إرسال الإجابة</button>
+<div id="feedback"></div>
+<p id="score">نقاطك: 0</p>
+<button onclick="showChallenges()">تحدٍّ جديد</button>
+</section>
+</main>
+<footer class="small">AI CHALLENGE WORLD — Prototype 0.1</footer>
+
+<script>
+let score=0;
+let english=false;
+
+const challenges={
+logic:{ar:"إذا كان لديك 3 تفاحات وأخذت منها تفاحتين، كم تفاحة أصبحت لديك؟",en:"If you have 3 apples and take 2, how many do you have?",answer:["2","two"]},
+math:{ar:"ما نتيجة 15 × 4 ؟",en:"What is 15 × 4?",answer:["60"]},
+pattern:{ar:"أكمل النمط: 2، 4، 6، 8، ؟",en:"Complete: 2, 4, 6, 8, ?",answer:["10"]},
+strategy:{ar:"لديك 5 مصابيح وأطفأت 2. كم مصباحاً بقي مضاءً؟",en:"You have 5 lamps and turn off 2. How many remain lit?",answer:["3","three"]}
+};
+
+function showChallenges(){
+home.classList.add("hidden");
+game.classList.add("hidden");
+challengesSection.classList.remove("hidden");
+}
+const home=document.getElementById("home");
+const game=document.getElementById("game");
+const challengesSection=document.getElementById("challenges");
+
+function startGame(type){
+let c=challenges[type];
+challengesSection.classList.add("hidden");
+game.classList.remove("hidden");
+category.textContent=english?"Challenge: "+type:"نوع التحدي: "+type;
+question.textContent=english?c.en:c.ar;
+answer.value="";
+feedback.textContent="";
+answer.dataset.answer=c.answer.join("|");
+}
+
+function checkAnswer(){
+let a=answer.value.trim().toLowerCase();
+let correct=answer.dataset.answer.split("|");
+if(!a){feedback.textContent=english?"Enter your answer first.":"اكتب إجابتك أولاً.";return;}
+if(correct.includes(a)){
+score+=100;
+feedback.textContent=english?"Correct! Excellent! 🏆":"إجابة صحيحة! أحسنت! 🏆";
+}else{
+feedback.textContent=english?"Not correct. Try again!":"ليست صحيحة. حاول مرة أخرى!";
+}
+document.getElementById("score").textContent=(english?"Your points: ":"نقاطك: ")+score;
+}
+
+function toggleLanguage(){
+english=!english;
+document.documentElement.lang=english?"en":"ar";
+document.documentElement.dir=english?"ltr":"rtl";
+document.querySelector("header p").textContent=english?"Compete with Artificial Intelligence":"عالم المنافسة بين الإنسان والذكاء الاصطناعي";
+home.querySelector("h2").textContent=english?"Welcome to the Challenge World":"مرحباً بك في عالم التحدي";
+home.querySelector("h3").textContent=english?"Choose your AI rival":"اختر منافسك الذكي";
+home.querySelector("p").textContent=english?"Test your skills and challenge AI!":"اختبر قدراتك وتحدى الذكاء الاصطناعي!";
+home.querySelector("button").textContent=english?"Start Competition":"ابدأ المنافسة";
+challengesSection.querySelector("h2").textContent=english?"WORLD OF MIND":"🧠 عالم العقل";
+challengesSection.querySelector("p").textContent=english?"Choose a challenge":"اختر نوع التحدي";
+let names=english?["Logic & Puzzles","Mathematics","Pattern Recognition","Strategy"]:["الألغاز والمنطق","الرياضيات","اكتشاف الأنماط","الاستراتيجية"];
+let buttons=challengesSection.querySelectorAll("button");
+buttons.forEach((b,i)=>b.textContent=names[i]);
+answer.placeholder=english?"Type your answer here":"اكتب إجابتك هنا";
+}
+</script>
+</body>
+</html>
+
